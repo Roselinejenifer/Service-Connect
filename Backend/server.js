@@ -87,7 +87,6 @@ app.get("/api/test-db", async (req, res) => {
 });
 app.use(errorMiddleware);
 
-app.listen(PORT,()=>{
-  console.log(`Server is running on http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server is running on port ${PORT}`);
 });
-
