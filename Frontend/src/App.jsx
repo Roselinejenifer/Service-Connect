@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 
+const API_BASE_URL =
+    import.meta.env.VITE_API_URL || "http://localhost:3000";
 function App() {
     // Store the services received from the backend
     const [services, setServices] = useState([]);
@@ -22,9 +24,9 @@ const filteredServices = services.filter((service) =>
     useEffect(() => {
         async function fetchServices() {
             try {
-                const response = await fetch(
-                    "http://localhost:3000/api/services"
-                );
+               const response = await fetch(
+    `${API_BASE_URL}/api/services`
+);
 
                 // Check whether the request succeeded
                 if (!response.ok) {
