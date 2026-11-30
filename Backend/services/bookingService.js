@@ -203,22 +203,47 @@ else if (role === "PROVIDER") {
 
 
 
-const deleteBooking = async (id) => {
 
-    
-    const result = await pool.query(
-        `DELETE FROM bookings
-         WHERE id = $1
-         RETURNING *`,
-        [id]
-    );
+const deleteBooking = async (id, userId, role) => {
 
-    
+    let result;
+
+    // ADMIN can delete any booking
+    if (role === "ADMIN") {
+
+        result = await pool.query(
+            `DELETE FROM bookings
+             WHERE id = $1
+             RETURNING *`,
+            [id]
+        );
+
+    }
+
+    // CUSTOMER can delete only their own REQUESTED booking
+    else if (role === "CUSTOMER") {
+
+        result = await pool.query(
+            `DELETE FROM bookings
+             WHERE id = $1
+             AND customer_id = $2
+             AND status = 'REQUESTED'
+             RETURNING *`,
+            [id, userId]
+        );
+
+    }
+
+    // PROVIDER cannot delete bookings
+    else {
+        throw new Error("You do not have permission to delete bookings");
+    }
+
+    // Check whether a booking was deleted
     if (result.rows.length === 0) {
         throw new Error("Booking not found");
     }
 
-    
     return result.rows[0];
 };
 

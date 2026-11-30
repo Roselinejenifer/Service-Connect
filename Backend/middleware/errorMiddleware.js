@@ -46,15 +46,18 @@ if (err.message === "Provider service not found") {
 }
 
     // User does not have permission to perform this action
-    if (
-        err.message === "Customers can only cancel bookings" ||
-        err.message === "You do not have permission to update bookings"
-    ) {
-        return res.status(403).json({
-            success: false,
-            message: err.message
-        });
-    }
+
+if (
+    err.message === "Customers can only cancel bookings" ||
+    err.message === "You do not have permission to update bookings" ||
+    err.message === "You do not have permission to delete bookings"
+) {
+    return res.status(403).json({
+        success: false,
+        message: err.message
+    });
+}
+
 
     // Booking does not exist or the user cannot access it
     if (

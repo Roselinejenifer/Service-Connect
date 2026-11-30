@@ -116,17 +116,25 @@ const updateBookingStatus = async (req, res, next) => {
 
 
 
+
 const deleteBooking = async (req, res, next) => {
 
     try {
 
-        
+        // Get booking ID from URL
         const id = req.params.id;
 
-        
-        const booking = await bookingService.deleteBooking(id);
+        // Get logged-in user's ID and role from JWT
+        const userId = req.user.userId;
+        const role = req.user.role;
 
-       
+        // Delete booking with ownership and role verification
+        const booking = await bookingService.deleteBooking(
+            id,
+            userId,
+            role
+        );
+
         res.status(200).json({
             success: true,
             message: "Booking deleted successfully",
@@ -135,10 +143,10 @@ const deleteBooking = async (req, res, next) => {
 
     } catch (error) {
 
-        
         next(error);
 
     }
 };
+
 
 module.exports={createBooking,getBooking,getbookingbyId,updateBookingStatus,deleteBooking}
