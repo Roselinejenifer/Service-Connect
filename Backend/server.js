@@ -14,8 +14,19 @@ const errorMiddleware=require("../Backend/middleware/errorMiddleware");
 const pool=require("../Backend/config/database");
 
 app.use(express.json());
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://service-connect-qq7v.vercel.app"
+];
+
 app.use(cors({
-    origin: "http://localhost:5173"
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS"));
+        }
+    }
 }));
 app.use("/api/bookings",bookingRouter)
 app.use("/api/auth", authRoutes);
